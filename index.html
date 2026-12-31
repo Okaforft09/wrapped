@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tara & Jordi: 2026 Wrapped</title>
+
+  <!-- Google Fonts: Syne (Bold Wrapped Headers) & Plus Jakarta Sans (Clean Modern Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* ==========================================================================
+       BASE TYPOGRAPHY & CUSTOM WRAPPED STYLING
+       ========================================================================== */
+    :root {
+      --font-display: 'Syne', sans-serif;
+      --font-sans: 'Plus Jakarta Sans', sans-serif;
+      --spotify-green: #1DB954;
+      --neon-lime: #ccf381;
+      --hot-pink: #ff2e93;
+      --electric-violet: #7928ca;
+      --gold-accent: #fbbf24;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: #09090b;
+      color: #ffffff;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      height: 100dvh;
+      width: 100vw;
+      user-select: none;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: -0.03em;
+    }
+
+    /* ==========================================================================
+       DYNAMIC SLIDE BACKGROUNDS (SPOTIFY WRAPPED COLOR PALETTES)
+       ========================================================================== */
+    .story-shell {
+      transition: background 0.8s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.8s ease;
+      background: radial-gradient(circle at 20% 15%, #1db954 0%, #0d3b26 42%, #09090b 90%);
+    }
+
+    .theme-0 { background: radial-gradient(circle at 15% 15%, #1ed760 0%, #0f4c29 45%, #09090b 92%); }
+    .theme-1 { background: radial-gradient(circle at 85% 20%, #9333ea 0%, #3b0764 48%, #09090b 92%); }
+    .theme-2 { background: radial-gradient(circle at 20% 80%, #ec4899 0%, #701a75 48%, #09090b 92%); }
+    .theme-3 { background: radial-gradient(circle at 80% 15%, #06b6d4 0%, #164e63 48%, #09090b 92%); }
+    .theme-4 { background: radial-gradient(circle at 15% 25%, #f97316 0%, #7c2d12 48%, #09090b 92%); }
+    .theme-5 { background: radial-gradient(circle at 85% 75%, #e11d48 0%, #4c0519 48%, #09090b 92%); }
+    .theme-6 { background: radial-gradient(circle at 25% 20%, #10b981 0%, #1e3a8a 52%, #09090b 92%); }
+    .theme-7 { background: radial-gradient(circle at 50% 15%, #f59e0b 0%, #7e22ce 45%, #09090b 92%); }
+    .theme-8 { background: radial-gradient(circle at 20% 25%, #06b6d4 0%, #312e81 52%, #09090b 92%); }
+    .theme-9 { background: radial-gradient(circle at 50% 15%, #f59e0b 0%, #7e22ce 45%, #09090b 92%); }
+
+    /* Floating Ambient Kinetic Shapes */
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(55px);
+      opacity: 0.42;
+      pointer-events: none;
+      animation: floatOrb 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0px, 0px) scale(1); }
+      50% { transform: translate(22px, -28px) scale(1.08); }
+      100% { transform: translate(-18px, 18px) scale(0.95); }
+    }
+
+    /* ==========================================================================
+       GLASSMORPHISM CARDS & INTERACTIVE ELEMENTS
+       ========================================================================== */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .glass-card-strong {
+      background: rgba(15, 15, 20, 0.58);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+    }
+
+    /* Slide Visibility & Entrance Animations */
+    .slide-page {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px) scale(0.985);
+      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide-page.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .stagger-1 { animation: popUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+    .stagger-2 { animation: popUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both; }
+    .stagger-3 { animation: popUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+    .stagger-4 { animation: popUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.30s both; }
+    .stagger-5 { animation: popUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both; }
+    .stagger-6 { animation: popUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.46s both; }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Animated Equalizer Bars for Page 4 (Soundtrack) */
+    .eq-bar {
+      width: 3px;
+      border-radius: 99px;
+      background-color: #1ed760;
+      animation: eqBounce 0.9s ease-in-out infinite alternate;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; height: 14px; }
+    .eq-bar:nth-child(3) { animation-delay: 0.4s; height: 10px; }
+    .eq-bar:nth-child(4) { animation-delay: 0.15s; height: 16px; }
+
+    @keyframes eqBounce {
+      0% { height: 4px; }
+      100% { height: 18px; }
+    }
+
+    /* Award Reveal Transition (Page 6) */
+    .award-card {
+      transition: transform 0.25s ease, background 0.3s ease, border-color 0.3s ease;
+      cursor: pointer;
+    }
+    .award-card:active {
+      transform: scale(0.97);
+    }
+    .award-card.revealed {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.42);
+    }
+
+    /* ==========================================================================
+       PAGE 7: HOLOGRAPHIC COLLECTOR CHARACTER CARD
+       ========================================================================== */
+    .holo-card-wrapper {
+      position: relative;
+      padding: 2px;
+      border-radius: 26px;
+      background: linear-gradient(125deg, #1ed760, #ccf381, #ec4899, #8b5cf6, #38bdf8, #1ed760);
+      background-size: 300% 300%;
+      animation: holoShimmer 6s ease infinite;
+      box-shadow: 0 18px 45px rgba(139, 92, 246, 0.32), 0 0 25px rgba(30, 215, 96, 0.2);
+    }
+
+    @keyframes holoShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ==========================================================================
+       PAGE 8: 3D INTERACTIVE FLIP CARDS (TOP QUOTES & INSIDE JOKES)
+       ========================================================================== */
+    .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+
+    .flip-card-inner {
+      display: grid;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-card-front,
+    .flip-card-back {
+      grid-area: 1 / 1;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 18px;
+    }
+
+    .flip-card-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Automatic Visual Highlight for Unedited [CUSTOMIZE: ...] Prompts */
+    .prompt-highlight {
+      display: inline-block;
+      background: rgba(250, 204, 21, 0.16);
+      border: 1px dashed rgba(250, 204, 21, 0.65);
+      color: #fef08a;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.92em;
+    }
+
+    /* Custom Thin Scrollbar inside Story Content */
+    .story-scroll::-webkit-scrollbar {
+      width: 4px;
+    }
+    .story-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .story-scroll::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 9999px;
+    }
+    .music-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(15, 15, 25, 0.6);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.music-btn:hover {
+  transform: scale(1.08);
+  background: rgba(255, 255, 255, 0.2);
+}
+.letter-container {
+  max-width: 650px;       /* Keeps lines comfortable to read */
+  margin: 0 auto;          /* Centers the letter block */
+  text-align: left;        /* Change to 'center' or 'justify' if preferred */
+  line-height: 1.75;       /* Space between lines inside each paragraph */
+}
+
+.letter-container p {
+  margin-top: 0;
+  margin-bottom: 18px;     /* Gap between each paragraph */
+  font-size: 16px;         /* Adjust text size as needed */
+}
+
+.letter-greeting {
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.letter-signoff {
+  font-weight: 600;
+  margin-top: 24px;
+}
+
+.letter-closing {
+  margin-bottom: 0;
+}
+  </style>
+</head>
+<body class="flex items-center justify-center bg-zinc-950">
+
+  <!-- Full-Screen Confetti Canvas for Celebrations (Page 3 Quiz & Page 8 Finale) -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Main Story Frame Container (Mobile Fullscreen, Desktop Centered Phone/Story Card) -->
+  <main id="story-container" class="story-shell theme-0 relative w-full h-[100dvh] sm:h-[92dvh] sm:max-w-[440px] sm:rounded-[32px] sm:border sm:border-white/15 sm:shadow-[0_25px_80px_rgba(0,0,0,0.85)] flex flex-col justify-between overflow-hidden">
+
+    <!-- Ambient Decorative Floating Orbs -->
+    <div class="aurora-orb w-56 h-56 bg-emerald-400 -top-12 -left-12"></div>
+    <div class="aurora-orb w-64 h-64 bg-fuchsia-500 bottom-10 -right-16" style="animation-delay: -4s;"></div>
+
+    <!-- Hidden Audio Player: Replace src with your actual song file -->
+<audio id="wrapped-music" loop preload="auto">
+  <source src="lastgoodbyes.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Floating Mute/Play Button (Spotify-style top-right corner) -->
+<button id="music-toggle" class="music-btn" aria-label="Toggle music">
+  <span id="music-icon">🔇</span>
+</button>
+
+    <!-- ========================================================================
+         TOP NAVIGATION BAR: 8 SEGMENTED PROGRESS BARS + SLIDE MENU TRIGGER
+         ======================================================================== -->
+    <header class="relative z-30 pt-3.5 px-4 pb-2 shrink-0 no-nav">
+      <!-- 10 Segmented Story Progress Bars -->
+      <div id="progress-bars" class="grid grid-cols-10 gap-1 mb-2.5" role="tablist" aria-label="Wrapped Slides">
+        <!-- Injected dynamically via JS -->
+      </div>
+
+      <!-- Top Header Info & Slide Selector Menu Button -->
+      <div class="flex items-center justify-between text-xs text-white/85">
+        <div class="flex items-center gap-2 font-semibold tracking-wide">
+          <span class="inline-block w-2 h-2 rounded-full bg-[#1ed760] animate-pulse"></span>
+          <span>TARA &amp; JORDI • 2026</span>
+        </div>
+
+        <button
+          id="menu-toggle-btn"
+          type="button"
+          class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 active:scale-95 transition text-white font-semibold text-xs border border-white/15"
+          aria-label="Open slide menu"
+        >
+          <span id="slide-counter-label">1 / 10</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ========================================================================
+         SLIDE SELECTOR DRAWER (JUMP TO ANY OF THE 8 PAGES EASILY)
+         ======================================================================== -->
+    <div id="slide-menu-drawer" class="hidden absolute inset-0 z-40 bg-zinc-950/90 backdrop-blur-xl flex flex-col p-5 no-nav">
+      <div class="flex items-center justify-between pb-4 border-b border-white/15">
+        <div>
+          <p class="text-[11px] uppercase tracking-widest text-emerald-400 font-bold">Quick Jump Menu</p>
+          <h2 class="font-display text-xl font-extrabold text-white">All 10 Wrapped Pages</h2>
+        </div>
+        <button id="menu-close-btn" type="button" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="slide-menu-list" class="flex-1 overflow-y-auto py-3 space-y-2 story-scroll">
+        <!-- Populated automatically by JS -->
+      </div>
+
+      <p class="text-[11px] text-white/60 text-center pt-2">
+        Tip: You can also tap left/right edges or use ← → arrow keys.
+      </p>
+    </div>
+
+    <!-- ========================================================================
+         MAIN CONTENT VIEWPORT (CONTAINS ALL 8 PAGES)
+         ======================================================================== -->
+    <div id="slides-viewport" class="relative z-20 flex-1 overflow-y-auto story-scroll px-5 py-2 flex flex-col">
+
+      <!-- ====================================================================
+           === CUSTOMIZE PAGE 1 HERE: INTRO COVER ===
+           ==================================================================== -->
+      <section class="slide-page active flex-col justify-between my-auto py-4 min-h-full" data-slide="0" data-title="1. Intro Cover">
+        <div class="stagger-1 pt-2">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1ed760] text-zinc-950 font-extrabold text-xs tracking-widest uppercase shadow-lg">
+            ✦ 2026 WRAPPED
+          </span>
+        </div>
+
+        <div class="my-auto py-6 space-y-5">
+          <div class="stagger-2 space-y-2">
+            <p class="text-sm uppercase tracking-[0.2em] text-emerald-300 font-bold">Our Year Together</p>
+            <h1 class="font-display text-5xl sm:text-[54px] font-extrabold leading-[1.02] text-white">
+              Tara &amp;<br/>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#ccf381] via-[#1ed760] to-emerald-200">
+                Jordi
+              </span>
+            </h1>
+          </div>
+
+          <div class="stagger-3 glass-card rounded-2xl p-4">
+            <p class="text-base sm:text-lg text-white/95 leading-relaxed font-medium">
+              <span class="customizable-text">Our 2026 Wrapped</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="stagger-4 pb-2">
+          <button
+            type="button"
+            onclick="goToSlide(1)"
+            class="w-full py-4 px-6 rounded-2xl bg-[#1ed760] hover:bg-[#1fdf64] active:scale-[0.98] text-zinc-950 font-extrabold text-base tracking-wide shadow-[0_0_30px_rgba(30,215,96,0.45)] transition flex items-center justify-center gap-2"
+          >
+            <span>Start Our 2026 Wrap</span>
+            <span class="text-xl leading-none">→</span>
+          </button>
+        </div>
+      </section>
+
+
+      <!-- ====================================================================
+           === CUSTOMIZE PAGE 2 HERE: OUR YEAR BY THE NUMBERS ===
+           ==================================================================== -->
+      <section class="slide-page flex-col justify-between my-auto py-2 min-h-full" data-slide="1" data-title="2. Year By The Numbers">
+        <div class="stagger-1 mb-3">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-purple-300">Chapter 01 • The Stats</span>
+          <h2 class="font-display text-3xl font-extrabold text-white mt-0.5 leading-tight">
+            Our Year By<br/>The Numbers
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 my-auto">
+          <!-- Stat 1 -->
+          <div class="stagger-1 glass-card rounded-2xl p-4 border-l-4 border-l-[#ccf381]">
+            <div class="font-display text-2xl font-extrabold text-[#ccf381]">
+              <span class="customizable-text">7 months & 17days together</span>
+            </div>
+            <p class="text-sm text-white/85 mt-1">
+              <span class="customizable-text">231 Days of memories</span>
+            </p>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="stagger-2 glass-card rounded-2xl p-4 border-l-4 border-l-fuchsia-400">
+            <div class="font-display text-2xl font-extrabold text-fuchsia-300">
+              <span class="customizable-text">Uncountable hours Spent Together on calls</span>
+            </div>
+            <p class="text-sm text-white/85 mt-1">
+              <span class="customizable-text">Can't even count them all</span>
+            </p>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="stagger-3 glass-card rounded-2xl p-4 border-l-4 border-l-cyan-400">
+            <div class="font-display text-2xl font-extrabold text-cyan-300">
+              <span class="customizable-text">16 Letters</span>
+            </div>
+            <p class="text-sm text-white/85 mt-1">
+              <span class="customizable-text">With a lot of notes and voice notes too</span>
+            </p>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="stagger-4 glass-card rounded-2xl p-4 border-l-4 border-l-amber-400">
+            <div class="font-display text-2xl font-extrabold text-amber-300">
+              <span class="customizable-text">Top Late-Night Chat Record : 5Hours 28 minutes</span>
+            </div>
+            <p class="text-sm text-white/85 mt-1">
+              <span class="customizable-text">The longest conversation we had on call. 21st September 2026</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ====================================================================
+           === CUSTOMIZE PAGE 3 HERE: INTERACTIVE MINI-QUIZ ===
+           ==================================================================== -->
+      <section class="slide-page flex-col justify-between my-auto py-2 min-h-full" data-slide="2" data-title="3. Guess Our #1 Vibe">
+        <div class="stagger-1">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-pink-300">Chapter 02 • Pop Quiz</span>
+          <h2 class="font-display text-3xl font-extrabold text-white mt-0.5 leading-tight">
+            Guess Our<br/>#1 Vibe ✨
+          </h2>
+        </div>
+
+        <div class="my-auto py-3 space-y-3.5">
+          <div class="stagger-2 glass-card-strong rounded-2xl p-4">
+            <p class="text-base font-bold text-white leading-snug">
+              What was our #1 used emoji in 2026?
+            </p>
+            <p class="text-xs text-white/65 mt-1">Tap an option below to lock in your guess:</p>
+
+            <div class="mt-4 space-y-2.5" id="quiz-options">
+              <!-- Wrong Option A -->
+              <button
+                type="button"
+                onclick="handleQuizAnswer(this, false)"
+                class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition flex items-center gap-3 font-semibold text-sm"
+              >
+                <span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center font-extrabold text-xs shrink-0">A</span>
+                <span class="customizable-text">🥲</span>
+              </button>
+
+              <!-- Correct Answer B -->
+              <button
+                type="button"
+                onclick="handleQuizAnswer(this, true)"
+                class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition flex items-center gap-3 font-semibold text-sm"
+              >
+                <span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center font-extrabold text-xs shrink-0">B</span>
+                <span class="customizable-text">🤧</span>
+              </button>
+
+              <!-- Wrong Option C -->
+              <button
+                type="button"
+                onclick="handleQuizAnswer(this, false)"
+                class="quiz-btn w-full text-left p-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition flex items-center gap-3 font-semibold text-sm"
+              >
+                <span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center font-extrabold text-xs shrink-0">C</span>
+                <span class="customizable-text">🥹</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Wrong Guess Gentle Nudge -->
+          <div id="quiz-wrong-nudge" class="hidden rounded-xl bg-rose-500/20 border border-rose-400/40 px-4 py-2.5 text-xs text-rose-100 font-medium">
+            Not quite! Try tapping another option (hint: check B 😉).
+          </div>
+
+          <!-- Celebratory Result Box (Revealed on Correct Answer) -->
+          <div id="quiz-result-box" class="hidden glass-card rounded-2xl p-4 border border-[#1ed760]/60 bg-emerald-950/50 animate-[popUp_0.4s_ease]">
+            <div class="flex items-center gap-2 text-[#1ed760] font-extrabold text-xs uppercase tracking-wider mb-1.5">
+              <span>🎉 Got It!</span>
+            </div>
+            <p class="text-sm text-white/95 leading-relaxed">
+              <span class="customizable-text"></span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ====================================================================
+           === CUSTOMIZE PAGE 4 HERE: OUR 2026 SOUNDTRACK ===
+           ==================================================================== -->
+      <section class="slide-page flex-col justify-between my-auto py-2 min-h-full" data-slide="3" data-title="4. Our 2026 Soundtrack">
+        <div class="stagger-1 flex items-end justify-between mb-3">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-widest text-cyan-300">Chapter 03 • On Repeat</span>
+            <h2 class="font-display text-3xl font-extrabold text-white mt-0.5 leading-tight">
+              Our 2026<br/>Soundtrack
+            </h2>
+          </div>
+          <!-- Animated Equalizer Bars -->
+          <div class="flex items-end gap-1 h-5 pb-1" aria-hidden="true">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+          </div>
+        </div>
+
+        <div class="glass-card-strong rounded-3xl p-4 space-y-3.5 my-auto">
+          <!-- Track #1 -->
+          <div class="stagger-2 p-3 rounded-2xl bg-white/5 border border-white/10">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#1ed760] to-emerald-800 flex items-center justify-center font-display font-extrabold text-zinc-950 text-base shrink-0 shadow">
+                01
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="font-bold text-white text-sm truncate">
+                  <span class="customizable-text">Someone New</span>
+                </div>
+                <div class="text-xs text-emerald-300 font-medium truncate">
+                  by <span class="customizable-text">Myles Smith</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-white/80 mt-2.5 pt-2 border-t border-white/10 leading-relaxed">
+              <span class="customizable-text">The first song that made me think of you</span>
+            </p>
+          </div>
+
+          <!-- Track #2 -->
+          <div class="stagger-3 p-3 rounded-2xl bg-white/5 border border-white/10">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-700 flex items-center justify-center font-display font-extrabold text-zinc-950 text-base shrink-0 shadow">
+                02
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="font-bold text-white text-sm truncate">
+                  <span class="customizable-text">Serenade</span>
+                </div>
+                <div class="text-xs text-cyan-300 font-medium truncate">
+                  by <span class="customizable-text">BANNERS</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-white/80 mt-2.5 pt-2 border-t border-white/10 leading-relaxed">
+              <span class="customizable-text">Whenever I keep thinking about you, I listen to this song</span>
+            </p>
+          </div>
+
+          <!-- Track #3 -->
+          <div class="stagger-4 p-3 rounded-2xl bg-white/5 border border-white/10">
+            <div class="flex items-center gap-3">
+              <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-fuchsia-400 to-purple-800 flex items-center justify-center font-display font-extrabold text-zinc-950 text-base shrink-0 shadow">
+                03
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="font-bold text-white text-sm truncate">
+                  <span class="customizable-text">Miracle</span>
+                </div>
+                <div class="text-xs text-fuchsia-300 font-medium truncate">
+                  by <span class="customizable-text">Benjamin Steer</span>
+                </div>
+              </div>
+            </div>
+            <p class="text-xs text-white/80 mt-2.5 pt-2 border-t border-white/10 leading-relaxed">
+              <span class="customizable-text">Reminds me that I met a Miracle in you</span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ====================================================================
+           === CUSTOMIZE PAGE 5 HERE: CORE MEMORIES OF 2026 ===
+           ==================================================================== -->
+      <section class="slide-page flex-col justify-between my-auto py-2 min-h-full" data-slide="4" data-title="5. Core Memories">
+        <div class="stagger-1 mb-2.5">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-orange-300">Chapter 04 • Highlights</span>
+          <h2 class="font-display text-3xl font-extrabold text-white mt-0.5 leading-tight">
+            Core Memories<br/>of 2026
+          </h2>
+        </div>
+
+        <div class="space-y-3 my-auto">
+          <!-- Memory #1 -->
+          <div class="stagger-2 glass-card rounded-2xl p-3.5 flex items-center gap-3.5">
+            <!-- Photo / Emoji Frame Placeholder (You can replace text with an <img> tag or emoji) -->
+            <div class="w-20 h-20 rounded-xl bg-gradient-to-br from-amber-400/25 to-orange-600/35 border border-dashed border-amber-300/50 flex items-center justify-center text-center p-1.5 shrink-0">
+              <span class="text-[10px] leading-tight font-bold text-amber-200 customizable-text"></span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-amber-300 mb-0.5">
+                <span class="customizable-text">10th November 2026</span>
+              </span>
+              <p class="text-xs text-white/90 leading-relaxed">
+                <span class="customizable-text">Your birthday, and you're first memorable day</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Memory #2 -->
+          <div class="stagger-3 glass-card rounded-2xl p-3.5 flex items-center gap-3.5">
+            <!-- Photo / Emoji Frame Placeholder -->
+            <div class="w-20 h-20 rounded-xl bg-gradient-to-br from-pink-400/25 to-rose-600/35 border border-dashed border-pink-300/50 flex items-center justify-center text-center p-1.5 shrink-0">
+              <span class="text-[10px] leading-tight font-bold text-pink-200 customizable-text"></span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-pink-300 mb-0.5">
+                <span class="customizable-text">15th May 2026</span>
+              </span>
+              <p class="text-xs text-white/90 leading-relaxed">
+                <span class="customizable-text">The first day we started speaking and spending time together</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Memory #3 -->
+          <div class="stagger-4 glass-card rounded-2xl p-3.5 flex items-center gap-3.5">
+            <!-- Photo / Emoji Frame Placeholder -->
+            <div class="w-20 h-20 rounded-xl bg-gradient-to-br from-emerald-400/25 to-teal-600/35 border border-dashed border-emerald-300/50 flex items-center justify-center text-center p-1.5 shrink-0">
+              <span class="text-[10px] leading-tight font-bold text-emerald-200 customizable-text"></span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-emerald-300 mb-0.5">
+                <span class="customizable-text">2nd November 2026 & 11th November 2026</span>
+              </span>
+              <p class="text-xs text-white/90 leading-relaxed">
+                <span class="customizable-text">The day I got my admissions</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ====================================================================
+           === CUSTOMIZE PAGE 6 HERE: TARA'S 2026 AWARDS ("YOU THROUGH MY EYES") ===
+           ==================================================================== -->
+      <section class="slide-page flex-col justify-between my-auto py-2 min-h-full" data-slide="5" data-title="6. Tara's 2026 Awards">
+        <div class="stagger-1 mb-2.5">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-rose-300">Chapter 05 • You Through My Eyes</span>
+          <h2 class="font-display text-3xl font-extrabold text-white mt-0.5 leading-tight">
+            Tara’s 2026<br/>Awards 🏆
+          </h2>
+          <p class="text-xs text-white/70 mt-1">Tap each award card to reveal why you won it:</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2.5 my-auto">
+          <!-- Award 1 -->
+          <div onclick="toggleAward(this)" class="stagger-1 award-card glass-card rounded-2xl p-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xl">📚</span>
+                <h3 class="font-bold text-sm text-white">Hardest Worker Award</h3>
+              </div>
+              <span class="award-badge text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/15 text-rose-200">Tap</span>
+            </div>
+            <div class="award-body hidden mt-2.5 pt-2 border-t border-white/15 text-xs text-white/90 leading-relaxed">
+              <span class="customizable-text">For all the time you spent reading and trying your best to become better person, and how you try to balance everything at home too</span>
+            </div>
+          </div>
+
+          <!-- Award 2 -->
+          <div onclick="toggleAward(this)" class="stagger-2 award-card glass-card rounded-2xl p-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xl">✨</span>
+                <h3 class="font-bold text-sm text-white">Prettiest Smile (Even the Evil One 😭)</h3>
+              </div>
+              <span class="award-badge text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/15 text-rose-200">Tap</span>
+            </div>
+            <div class="award-body hidden mt-2.5 pt-2 border-t border-white/15 text-xs text-white/90 leading-relaxed">
+              <span class="customizable-text">Seeing you smile and knowing you're happy always made my day brighter</span>
+            </div>
+          </div>
+
+          <!-- Award 3 -->
+          <div onclick="toggleAward(this)" class="stagger-3 award-card glass-card rounded-2xl p-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xl">🤍</span>
+                <h3 class="font-bold text-sm text-white">Kindest Heart &amp; Biggest Softie</h3>
+              </div>
+              <span class="award-badge text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/15 text-rose-200">Tap</span>
+            </div>
+            <div class="award-body hidden mt-2.5 pt-2 border-t border-white/15 text-xs text-white/90 leading-relaxed">
+              <span class="customizable-text">Always looking out for me and caring how others feel, making babies smile (they see your heart)</span>
+            </div>
+          </div>
+
+          <!-- Award 4 -->
+          <div onclick="toggleAward(this)" class="stagger-4 award-card glass-card rounded-2xl p-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="text-xl">👑</span>
+                <h3 class="font-bold text-sm text-white">
+                  <span class="customizable-text">Prettiest Girl i Know</span>
+                </h3>
+              </div>
+              <span class="award-badge text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/15 text-rose-200">Tap</span>
+            </div>
+            <div class="award-body hidden mt-2.5 pt-2 border-t border-white/15 text-xs text-white/90 leading-relaxed">
+              <span class="customizable-text">I have no words to describe how beautiful you are</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ====================================================================
+           === CUSTOMIZE PAGE 7 HERE: HER OFFICIAL 2026 CHARACTER CARD ===
+           ==================================================================== -->
+      <section class="slide-page flex-col justify-between my-auto py-2 min-h-full" data-slide="6" data-title="7. 2026 Character Card">
+        <div class="stagger-1 mb-2.5">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-300">Chapter 06 • Your Archetype</span>
+          <h2 class="font-display text-3xl font-extrabold text-white mt-0.5 leading-tight">
+            Tara’s 2026<br/>Character Card
+          </h2>
+        </div>
+
+        <!-- Shimmering Holographic Collector Card -->
+        <div class="stagger-2 holo-card-wrapper my-auto" onclick="event.stopPropagation()">
+          <div class="rounded-[24px] bg-zinc-950/90 backdrop-blur-xl p-5 flex flex-col justify-between space-y-4">
+            <!-- Top Collector Header -->
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-extrabold uppercase tracking-widest text-[#ccf381]">
+                ✦ 2026 Official Edition
+              </span>
+              <span class="text-xs font-bold text-white/60">#001 / 001</span>
+            </div>
+
+            <!-- Glowing Emblem & Archetype Title -->
+            <div class="text-center py-2 space-y-2.5">
+              <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-[#1ed760] via-emerald-400 to-purple-500 flex items-center justify-center text-3xl shadow-[0_0_30px_rgba(30,215,96,0.45)]">
+                🦋
+              </div>
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.2em] text-purple-300 font-bold">Your 2026 Persona</p>
+                <h3 class="font-display text-2xl font-extrabold text-white mt-0.5 leading-snug">
+                  <span class="customizable-text">My Cortis</span>
+                </h3>
+              </div>
+            </div>
+
+            <!-- Archetype Summary Description -->
+            <div class="rounded-2xl bg-white/5 border border-white/10 p-3.5 text-center">
+              <p class="text-xs sm:text-sm text-white/90 leading-relaxed">
+                <span class="customizable-text">You're my safe harbor, the one I can always fall back too when things get hard</span>
+              </p>
+            </div>
+
+            <!-- 3 Quick Breakdown Pills -->
+            <div class="space-y-2 pt-1">
+              <p class="text-[10px] font-extrabold uppercase tracking-widest text-white/55 text-center">How You Earned It</p>
+              <div class="flex flex-wrap justify-center gap-2">
+                <span class="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-200 text-xs font-bold">
+                  ⚡ <span class="customizable-text">When I'm with you I instantly feel at ease and cheered up</span>
+                </span>
+                <span class="px-3 py-1.5 rounded-full bg-purple-500/15 border border-purple-400/35 text-purple-200 text-xs font-bold">
+                  💖 <span class="customizable-text">Always listen and help me through my tough times</span>
+                </span>
+                <span class="px-3 py-1.5 rounded-full bg-pink-500/15 border border-pink-400/35 text-pink-200 text-xs font-bold">
+                  ✨ <span class="customizable-text">Your presence makes everything better</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ====================================================================
+           === CUSTOMIZE PAGE 8 HERE: TOP QUOTES & INSIDE JOKES ===
+           ==================================================================== -->
+      <section class="slide-page flex-col justify-between my-auto py-2 min-h-full" data-slide="7" data-title="8. Top Quotes & Inside Jokes">
+        <div class="stagger-1 mb-2.5">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-cyan-300">Chapter 07 • Iconic Moments</span>
+          <h2 class="font-display text-3xl font-extrabold text-white mt-0.5 leading-tight">
+            Top Quotes &amp;<br/>Inside Jokes 💬
+          </h2>
+          <p class="text-xs text-white/75 mt-1">Tap any card to flip it over:</p>
+        </div>
+
+        <div class="space-y-3 my-auto">
+          <!-- Flip Card 1 -->
+          <div class="stagger-2 flip-card" onclick="toggleFlipCard(this, event)">
+            <div class="flip-card-inner">
+              <!-- Front -->
+              <div class="flip-card-front glass-card p-4 flex items-center justify-between gap-3 border border-cyan-400/30">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl bg-cyan-400/20 border border-cyan-300/40 flex items-center justify-center text-xl shrink-0">
+                    💬
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-cyan-300">Vault #01</span>
+                    <h3 class="font-display font-extrabold text-base text-white">Quote #1</h3>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-bold text-white/85 shrink-0">
+                  Tap to flip ↻
+                </span>
+              </div>
+
+              <!-- Back -->
+              <div class="flip-card-back glass-card-strong p-4 border border-cyan-400/50 flex flex-col justify-center">
+                <p class="font-bold text-sm text-cyan-200 leading-snug">
+                  “<span class="customizable-text">I'll always be your Serenade</span>”
+                </p>
+                <p class="text-xs text-white/80 mt-1.5 pt-1.5 border-t border-white/10 leading-relaxed">
+                  <span class="customizable-text">Always remember I'll be here for you through everything you go through. I'll be the shoulder you can cry on</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flip Card 2 -->
+          <div class="stagger-3 flip-card" onclick="toggleFlipCard(this, event)">
+            <div class="flip-card-inner">
+              <!-- Front -->
+              <div class="flip-card-front glass-card p-4 flex items-center justify-between gap-3 border border-fuchsia-400/30">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl bg-fuchsia-400/20 border border-fuchsia-300/40 flex items-center justify-center text-xl shrink-0">
+                    😂
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-fuchsia-300">Vault #02</span>
+                    <h3 class="font-display font-extrabold text-base text-white">Iconic Moment</h3>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-bold text-white/85 shrink-0">
+                  Tap to flip ↻
+                </span>
+              </div>
+
+              <!-- Back -->
+              <div class="flip-card-back glass-card-strong p-4 border border-fuchsia-400/50 flex flex-col justify-center">
+                <p class="font-bold text-sm text-fuchsia-200 leading-snug">
+                  “<span class="customizable-text">When you cried after reading my letter</span>”
+                </p>
+                <p class="text-xs text-white/80 mt-1.5 pt-1.5 border-t border-white/10 leading-relaxed">
+                  <span class="customizable-text">I was surprised and shocked</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flip Card 3 -->
+          <div class="stagger-4 flip-card" onclick="toggleFlipCard(this, event)">
+            <div class="flip-card-inner">
+              <!-- Front -->
+              <div class="flip-card-front glass-card p-4 flex items-center justify-between gap-3 border border-amber-400/30">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-xl shrink-0">
+                    🤭
+                  </div>
+                  <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">Vault #03</span>
+                    <h3 class="font-display font-extrabold text-base text-white">Inside Joke</h3>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-white/10 text-[11px] font-bold text-white/85 shrink-0">
+                  Tap to flip ↻
+                </span>
+              </div>
+
+              <!-- Back -->
+              <div class="flip-card-back glass-card-strong p-4 border border-amber-400/50 flex flex-col justify-center">
+                <p class="font-bold text-sm text-amber-200 leading-snug">
+                  “<span class="customizable-text">I have no idea </span>”
+                </p>
+                <p class="text-xs text-white/80 mt-1.5 pt-1.5 border-t border-white/10 leading-relaxed">
+                  <span class="customizable-text"></span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ====================================================================
+           === CUSTOMIZE PAGE 9 HERE: 2027 BUCKET LIST (PAST THE EXAMS) ===
+           ==================================================================== -->
+      <section class="slide-page flex-col justify-between my-auto py-2 min-h-full" data-slide="8" data-title="9. 2027 Bucket List">
+        <div class="stagger-1 mb-2.5">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-300">Chapter 08 • Looking Ahead</span>
+          <h2 class="font-display text-3xl font-extrabold text-white mt-0.5 leading-tight">
+            2027 Bucket List:<br/>Past the Exams
+          </h2>
+          <p class="text-xs text-white/75 mt-1">
+             — tap to check off what we’re doing:
+          </p>
+        </div>
+
+        <div class="space-y-3 my-auto">
+          <!-- Bucket List Item 1 -->
+          <button
+            type="button"
+            onclick="toggleBucketItem(this)"
+            class="stagger-1 bucket-item w-full text-left glass-card rounded-2xl p-4 flex items-center gap-3.5 transition active:scale-[0.98]"
+          >
+            <span class="check-circle w-6 h-6 rounded-lg border-2 border-[#1ed760] bg-[#1ed760] text-zinc-950 flex items-center justify-center font-extrabold text-xs shrink-0 transition">
+              ✓
+            </span>
+            <span class="text-sm font-semibold text-white">
+              Pairing Bitmojis &amp; celebrating New Year 2027
+            </span>
+          </button>
+
+          <!-- Bucket List Item 2 -->
+          <button
+            type="button"
+            onclick="toggleBucketItem(this)"
+            class="stagger-2 bucket-item w-full text-left glass-card rounded-2xl p-4 flex items-center gap-3.5 transition active:scale-[0.98]"
+          >
+            <span class="check-circle w-6 h-6 rounded-lg border-2 border-white/40 text-transparent flex items-center justify-center font-extrabold text-xs shrink-0 transition">
+              ✓
+            </span>
+            <span class="text-sm font-semibold text-white">
+              <span class="customizable-text">Having Our First Date (Movie date or parkdate)</span>
+            </span>
+          </button>
+
+          <!-- Bucket List Item 3 -->
+          <button
+            type="button"
+            onclick="toggleBucketItem(this)"
+            class="stagger-3 bucket-item w-full text-left glass-card rounded-2xl p-4 flex items-center gap-3.5 transition active:scale-[0.98]"
+          >
+            <span class="check-circle w-6 h-6 rounded-lg border-2 border-white/40 text-transparent flex items-center justify-center font-extrabold text-xs shrink-0 transition">
+              ✓
+            </span>
+            <span class="text-sm font-semibold text-white">
+              <span class="customizable-text">Celebrating your graduation day</span>
+            </span>
+          </button>
+
+          <!-- Bucket List Item 4 -->
+          <button
+            type="button"
+            onclick="toggleBucketItem(this)"
+            class="stagger-4 bucket-item w-full text-left glass-card rounded-2xl p-4 flex items-center gap-3.5 transition active:scale-[0.98]"
+          >
+            <span class="check-circle w-6 h-6 rounded-lg border-2 border-white/40 text-transparent flex items-center justify-center font-extrabold text-xs shrink-0 transition">
+              ✓
+            </span>
+            <span class="text-sm font-semibold text-white">
+              <span class="customizable-text">Celebrating our anniversary</span>
+            </span>
+          </button>
+
+          <!-- Bucket List Item 5 -->
+          <button
+            type="button"
+            onclick="toggleBucketItem(this)"
+            class="stagger-5 bucket-item w-full text-left glass-card rounded-2xl p-4 flex items-center gap-3.5 transition active:scale-[0.98]"
+          >
+            <span class="check-circle w-6 h-6 rounded-lg border-2 border-white/40 text-transparent flex items-center justify-center font-extrabold text-xs shrink-0 transition">
+              ✓
+            </span>
+            <span class="text-sm font-semibold text-white">
+              <span class="customizable-text">The day I leave for Canada</span>
+            </span>
+          </button>
+
+          <!-- Bucket List Item 6 -->
+          <button
+            type="button"
+            onclick="toggleBucketItem(this)"
+            class="stagger-6 bucket-item w-full text-left glass-card rounded-2xl p-4 flex items-center gap-3.5 transition active:scale-[0.98]"
+          >
+            <span class="check-circle w-6 h-6 rounded-lg border-2 border-white/40 text-transparent flex items-center justify-center font-extrabold text-xs shrink-0 transition">
+              ✓
+            </span>
+            <span class="text-sm font-semibold text-white">
+              <span class="customizable-text">Ending 2027 and starting 2028 together</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="glass-card rounded-xl px-4 py-2.5 text-center text-xs text-emerald-200 font-semibold">
+          🌟 No matter the exam stress, 2027 has so much good waiting for us.
+        </div>
+      </section>
+
+
+      <!-- ====================================================================
+           === CUSTOMIZE PAGE 10 HERE: HAPPY NEW YEAR 2027 FINAL NOTE ===
+           ==================================================================== -->
+      <section class="slide-page flex-col justify-between my-auto py-2 min-h-full" data-slide="9" data-title="10. Happy New Year 2027">
+        <div class="stagger-1">
+          <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-200 text-[11px] font-extrabold uppercase tracking-widest">
+            🎆 Happy New Year 2027
+          </span>
+          <h2 class="font-display text-3xl font-extrabold text-white mt-1.5 leading-tight">
+            Here’s To Us,<br/>Tara ❤
+          </h2>
+        </div>
+
+        <!-- Heartfelt Final Love Note Card -->
+        <div class="stagger-2 glass-card-strong rounded-3xl p-5 my-auto border border-amber-300/30 shadow-[0_0_40px_rgba(245,158,11,0.18)] space-y-4">
+          <p class="text-sm sm:text-[15px] text-white/95 leading-relaxed whitespace-pre-line">
+            <span class="customizable-text"><div class="letter-container">
+  <p class="letter-greeting">Dear Tara,</p>
+
+  <p>We made it to the end of the year, and I'm really glad for that. This year brought me a lot of things, both good and bad, but I can gladly say the good overshadowed the bad—simply because I had you in it. I'm so grateful for this year. I can't say it was always the best, but it gave me you, and that's more than enough reason to call it a good year.</p>
+
+  <p>I know we've both been through a lot this year, the two of us, and I'm glad we made it through. Thank you for guiding me and continuously giving me hope—and next year, I'm going to do the same and even more for you. I'll support you through your low moments, when things get hard with school or at home. Even when I'm busy, leave things for me to read, and as soon as I can, I'll read them.</p>
+
+  <p>I accept every part of you, and I want you to know that all of me loves all of you. I'll be honest with you when you make mistakes and help you not to dwell on the things you can move past. Next year has a lot in store for us, and I'm going to see it through with you all the way. Remember, every year brings us closer to our dreams, so let's not give up, okay? I love you, babe, now and always.</p>
+
+  <p class="letter-signoff">Happy New Year,to my princess and my Mayuri.</p>
+</div></span>
+          </p>
+
+          <div class="pt-3 border-t border-white/15 flex items-center justify-between">
+            <div>
+              <p class="font-display font-extrabold text-base text-amber-300">Much love, Jordi ❤</p>
+              <p class="text-[11px] text-white/60">Always in your corner • 2026 → 2027</p>
+            </div>
+            <button
+              type="button"
+              onclick="launchConfetti()"
+              class="px-3 py-1.5 rounded-full bg-amber-400/20 hover:bg-amber-400/30 border border-amber-300/40 text-amber-200 text-xs font-bold transition active:scale-95"
+            >
+              🎉 Celebrate
+            </button>
+          </div>
+        </div>
+
+        <!-- Replay Button -->
+        <div class="stagger-3 pt-2">
+          <button
+            type="button"
+            onclick="goToSlide(0)"
+            class="w-full py-3.5 px-5 rounded-2xl bg-white text-zinc-950 hover:bg-zinc-100 active:scale-[0.98] font-extrabold text-sm tracking-wide shadow-lg transition flex items-center justify-center gap-2"
+          >
+            <span>Replay 2026 Wrapped ↺</span>
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ========================================================================
+         BOTTOM NAVIGATION BAR (EXPLICIT PREVIOUS / NEXT CONTROLS)
+         ======================================================================== -->
+    <footer class="relative z-30 px-4 pt-2 pb-4 shrink-0 flex items-center justify-between gap-3 no-nav">
+      <button
+        id="prev-btn"
+        type="button"
+        onclick="prevSlide()"
+        class="flex-1 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 disabled:opacity-30 disabled:pointer-events-none text-white font-bold text-xs tracking-wide border border-white/10 transition flex items-center justify-center gap-1.5"
+      >
+        <span>←</span>
+        <span>Previous</span>
+      </button>
+
+      <button
+        id="next-btn"
+        type="button"
+        onclick="nextSlide()"
+        class="flex-1 py-2.5 px-4 rounded-xl bg-white/15 hover:bg-white/25 disabled:opacity-30 disabled:pointer-events-none text-white font-bold text-xs tracking-wide border border-white/20 transition flex items-center justify-center gap-1.5"
+      >
+        <span>Next</span>
+        <span>→</span>
+      </button>
+    </footer>
+
+  </main>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: NAVIGATION, INTERACTIVITY, PROMPT HIGHLIGHTING & CONFETTI
+       ========================================================================== -->
+  <script>
+    const totalSlides = 10;
+    let currentSlide = 0;
+
+    const storyContainer = document.getElementById('story-container');
+    const slides = document.querySelectorAll('.slide-page');
+    const progressBarsContainer = document.getElementById('progress-bars');
+    const slideCounterLabel = document.getElementById('slide-counter-label');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const menuDrawer = document.getElementById('slide-menu-drawer');
+    const menuList = document.getElementById('slide-menu-list');
+    const slidesViewport = document.getElementById('slides-viewport');
+
+    /**
+     * Build the 8 segmented progress bars and the slide selector menu items
+     */
+    function initNavigationUI() {
+      progressBarsContainer.innerHTML = '';
+      menuList.innerHTML = '';
+
+      slides.forEach((slide, index) => {
+        // 1. Top Segmented Progress Bar
+        const segment = document.createElement('button');
+        segment.type = 'button';
+        segment.className = 'h-1.5 rounded-full bg-white/25 overflow-hidden transition-all duration-300 cursor-pointer';
+        segment.setAttribute('aria-label', `Go to slide ${index + 1}`);
+        segment.onclick = () => goToSlide(index);
+
+        const fill = document.createElement('div');
+        fill.className = 'h-full bg-white rounded-full transition-all duration-300 w-0';
+        fill.id = `progress-fill-${index}`;
+        segment.appendChild(fill);
+        progressBarsContainer.appendChild(segment);
+
+        // 2. Slide Menu Drawer Item
+        const title = slide.getAttribute('data-title') || `Page ${index + 1}`;
+        const menuBtn = document.createElement('button');
+        menuBtn.type = 'button';
+        menuBtn.className = 'w-full text-left p-3.5 rounded-2xl bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-between transition';
+        menuBtn.innerHTML = `
+          <span class="font-bold text-sm text-white">${title}</span>
+          <span class="text-xs text-emerald-400 font-semibold">Open →</span>
+        `;
+        menuBtn.onclick = () => {
+          goToSlide(index);
+          closeMenu();
+        };
+        menuList.appendChild(menuBtn);
+      });
+    }
+
+    /**
+     * Navigate to a specific slide index (0 to 7)
+     */
+    function goToSlide(index) {
+      if (index < 0 || index >= totalSlides) return;
+      currentSlide = index;
+
+      // Update background gradient theme
+      storyContainer.className = storyContainer.className.replace(/theme-\d+/g, '');
+      storyContainer.classList.add(`theme-${currentSlide}`);
+
+      // Toggle active slide
+      slides.forEach((slide, i) => {
+        if (i === currentSlide) {
+          slide.classList.add('active');
+        } else {
+          slide.classList.remove('active');
+        }
+      });
+
+      // Reset scroll position to top of new slide
+      slidesViewport.scrollTop = 0;
+
+      // Update progress bar segments
+      for (let i = 0; i < totalSlides; i++) {
+        const fill = document.getElementById(`progress-fill-${i}`);
+        if (fill) {
+          fill.style.width = i <= currentSlide ? '100%' : '0%';
+        }
+      }
+
+      // Update counter & Prev/Next buttons
+      slideCounterLabel.textContent = `${currentSlide + 1} / ${totalSlides}`;
+      prevBtn.disabled = currentSlide === 0;
+      nextBtn.disabled = currentSlide === totalSlides - 1;
+
+      // Trigger celebratory confetti automatically on the final New Year slide
+      if (currentSlide === totalSlides - 1) {
+        launchConfetti();
+      }
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        goToSlide(currentSlide + 1);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        goToSlide(currentSlide - 1);
+      }
+    }
+
+    /**
+     * Slide Selector Menu Drawer Controls
+     */
+    function openMenu() {
+      menuDrawer.classList.remove('hidden');
+    }
+
+    function closeMenu() {
+      menuDrawer.classList.add('hidden');
+    }
+
+    document.getElementById('menu-toggle-btn').addEventListener('click', openMenu);
+    document.getElementById('menu-close-btn').addEventListener('click', closeMenu);
+
+    /**
+     * Edge Tap Navigation (Left 30% goes Back, Right 30% goes Forward)
+     * Ignores clicks on interactive buttons, cards, and headers/footers.
+     */
+    slidesViewport.addEventListener('click', (e) => {
+      if (e.target.closest('button, a, .award-card, .flip-card, .holo-card-wrapper, .quiz-btn, .bucket-item, .no-nav')) {
+        return;
+      }
+      const rect = storyContainer.getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      if (clickX < rect.width * 0.3) {
+        prevSlide();
+      } else if (clickX > rect.width * 0.7) {
+        nextSlide();
+      }
+    });
+
+    /**
+     * Keyboard Arrow Navigation
+     */
+    document.addEventListener('keydown', (e) => {
+      if (!menuDrawer.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeMenu();
+        return;
+      }
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    /**
+     * Page 3: Interactive Quiz Handler
+     */
+    function handleQuizAnswer(btnElement, isCorrect) {
+      const allBtns = document.querySelectorAll('.quiz-btn');
+      const wrongNudge = document.getElementById('quiz-wrong-nudge');
+      const resultBox = document.getElementById('quiz-result-box');
+
+      if (isCorrect) {
+        allBtns.forEach(b => {
+          b.classList.remove('bg-rose-500/30', 'border-rose-400');
+        });
+        btnElement.classList.remove('bg-white/10', 'border-white/15');
+        btnElement.classList.add('bg-[#1ed760]/30', 'border-[#1ed760]', 'text-white');
+        wrongNudge.classList.add('hidden');
+        resultBox.classList.remove('hidden');
+        launchConfetti();
+      } else {
+        btnElement.classList.remove('bg-white/10', 'border-white/15');
+        btnElement.classList.add('bg-rose-500/30', 'border-rose-400');
+        wrongNudge.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * Page 6: Tap-to-Reveal Award Cards
+     */
+    function toggleAward(cardElement) {
+      const body = cardElement.querySelector('.award-body');
+      const badge = cardElement.querySelector('.award-badge');
+      const isHidden = body.classList.contains('hidden');
+
+      if (isHidden) {
+        body.classList.remove('hidden');
+        cardElement.classList.add('revealed');
+        badge.textContent = 'Unlocked ✨';
+        badge.classList.remove('bg-white/15', 'text-rose-200');
+        badge.classList.add('bg-[#1ed760]', 'text-zinc-950');
+      } else {
+        body.classList.add('hidden');
+        cardElement.classList.remove('revealed');
+        badge.textContent = 'Tap';
+        badge.classList.add('bg-white/15', 'text-rose-200');
+        badge.classList.remove('bg-[#1ed760]', 'text-zinc-950');
+      }
+    }
+
+    /**
+     * Page 8: 3D Flip Card Handler (Top Quotes & Inside Jokes)
+     */
+    function toggleFlipCard(cardElement, event) {
+      if (event) {
+        event.stopPropagation();
+      }
+      cardElement.classList.toggle('flipped');
+    }
+
+    /**
+     * Page 9: Interactive 2027 Bucket List Checkboxes
+     */
+    function toggleBucketItem(btnElement) {
+      const circle = btnElement.querySelector('.check-circle');
+      const isChecked = circle.classList.contains('bg-[#1ed760]');
+
+      if (isChecked) {
+        circle.classList.remove('bg-[#1ed760]', 'border-[#1ed760]', 'text-zinc-950');
+        circle.classList.add('border-white/40', 'text-transparent');
+      } else {
+        circle.classList.add('bg-[#1ed760]', 'border-[#1ed760]', 'text-zinc-950');
+        circle.classList.remove('border-white/40', 'text-transparent');
+      }
+    }
+
+    /**
+     * Automatic Helper: Highlights any text still containing "[CUSTOMIZE:"
+     * Once you replace "[CUSTOMIZE: ...]" with your real words, the dashed yellow box disappears automatically!
+     */
+    function highlightUneditedPrompts() {
+      const targets = document.querySelectorAll('.customizable-text');
+      targets.forEach(el => {
+        if (el.textContent.trim().startsWith('[CUSTOMIZE:')) {
+          el.classList.add('prompt-highlight');
+        } else {
+          el.classList.remove('prompt-highlight');
+        }
+      });
+    }
+
+    /**
+     * Lightweight HTML5 Canvas Confetti Effect
+     */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let particles = [];
+    let confettiAnimating = false;
+
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    window.addEventListener('resize', resizeConfettiCanvas);
+
+    function launchConfetti() {
+      resizeConfettiCanvas();
+      const colors = ['#1ed760', '#ccf381', '#ff2e93', '#fbbf24', '#38bdf8', '#ffffff'];
+
+      for (let i = 0; i < 95; i++) {
+        particles.push({
+          x: confettiCanvas.width * (0.2 + Math.random() * 0.6),
+          y: confettiCanvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 1.1) * 15,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 12,
+          alpha: 1
+        });
+      }
+
+      if (!confettiAnimating) {
+        confettiAnimating = true;
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      particles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.35; // gravity
+        p.vx *= 0.98; // air resistance
+        p.rotation += p.rotSpeed;
+        p.alpha -= 0.012;
+
+        if (p.alpha > 0) {
+          ctx.save();
+          ctx.globalAlpha = p.alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        }
+      });
+
+      particles = particles.filter(p => p.alpha > 0);
+
+      if (particles.length > 0) {
+        requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimating = false;
+      }
+    }
+
+    // Initialize everything on window load
+    window.onload = function () {
+      resizeConfettiCanvas();
+      initNavigationUI();
+      highlightUneditedPrompts();
+      goToSlide(0);
+    };
+    const audio = document.getElementById('wrapped-music');
+const musicBtn = document.getElementById('music-toggle');
+const musicIcon = document.getElementById('music-icon');
+
+let isPlaying = false;
+let hasStarted = false;
+
+// Smooth Spotify-style volume fade-in
+function fadeInAudio(targetVolume = 0.7, duration = 2000) {
+  audio.volume = 0;
+  const steps = 20;
+  const stepTime = duration / steps;
+  const volumeStep = targetVolume / steps;
+
+  const fade = setInterval(() => {
+    if (audio.volume + volumeStep < targetVolume) {
+      audio.volume += volumeStep;
+    } else {
+      audio.volume = targetVolume;
+      clearInterval(fade);
+    }
+  }, stepTime);
+}
+
+// Start music helper
+function startMusic() {
+  audio.play().then(() => {
+    isPlaying = true;
+    hasStarted = true;
+    musicIcon.textContent = '🔊';
+    fadeInAudio(0.7, 2000); // Fades up to 70% volume over 2 seconds
+  }).catch((error) => {
+    console.log('Playback blocked until user interacts:', error);
+  });
+}
+
+// Automatically start on the user's VERY FIRST tap/click anywhere on the site
+document.addEventListener('click', function autoStartOnce() {
+  if (!hasStarted) {
+    startMusic();
+  }
+  document.removeEventListener('click', autoStartOnce);
+}, { once: true });
+
+// Manual toggle button (Mute / Play)
+musicBtn.addEventListener('click', (e) => {
+  e.stopPropagation(); // Prevents triggering slide navigation or double-clicks
+  if (isPlaying) {
+    audio.pause();
+    isPlaying = false;
+    musicIcon.textContent = '🔇';
+  } else {
+    audio.play();
+    isPlaying = true;
+    hasStarted = true;
+    musicIcon.textContent = '🔊';
+  }
+});
+  </script>
+</body>
+</html>
